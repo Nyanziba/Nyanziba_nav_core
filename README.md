@@ -1,6 +1,6 @@
 # texnitis_nav_core
 
-ROS から独立した C++ ナビゲーションコア。A\* / Pure Pursuit / MPPI を含むアルゴリズム
+ROS から独立した C++ ナビゲーションコア。A\* / Pure Pursuit を含むアルゴリズム
 本体と、その Python バインディング、純 Python の 2D シミュレータを提供する。
 
 ## 目的
@@ -39,15 +39,10 @@ docs/                        architecture / design rationale / algorithms / usag
 ## ビルド（C++ コアのみ、ROS 不要）
 
 ```bash
-cmake -S . -B build -DNAV_CORE_BUILD_TESTS=ON -DNAV_CORE_WITH_MPPI=ON
+cmake -S . -B build -DNAV_CORE_BUILD_TESTS=ON
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
-
-Eigen3 が必要（MPPI=ON の場合のみ）:
-
-- Ubuntu 24.04: `sudo apt install libeigen3-dev`
-- macOS: `brew install eigen`
 
 ## インストール（Python バインディング + シミュレータ）
 
@@ -68,12 +63,10 @@ cmake --install build --prefix /tmp/nav_core_install
 cd demo/cpp && cmake -S . -B build -DCMAKE_PREFIX_PATH=/tmp/nav_core_install
 cmake --build build -j
 ./build/astar_lookahead    # → trajectory.ppm
-./build/mppi               # → mppi_trajectory.ppm
 
 # Python: matplotlib で描画、シミュレータの GIF 生成も
 cd demo/python
 python astar_lookahead.py
-python mppi.py
 python simulator_demo.py --gif
 ```
 

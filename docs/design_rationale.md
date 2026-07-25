@@ -64,22 +64,12 @@
   - **CMake 統合**: scikit-build-core で `pip install .` から CMake を
     呼べる。CI で wheel ビルドまで通せる（M7 で実証済）
 
-## なぜ CasADi はオプション（`NAV_CORE_WITH_MPPI`）なのか
-
-- 組込み Linux など CasADi が入らない環境でも A\* / Pure Pursuit を
-  使えるようにする
-- MPPI は Eigen のみで動くサンプリングベース実装を提供。CasADi で
-  symbolic dynamics を高速化する経路は M9 以降のフォローアップで導入
-- CI では ON / OFF の両方を常に通す（matrix で 2 ジョブ）
-
 ## なぜ Python 側にシミュレータを同梱するのか
 
 - ROS なしで「アルゴリズムが実機相当の条件で動くか」を確認する手段が
   なかった
 - `Disturbance` で localization 震え・制御遅延・cmd_vel 量子化を再現
 - pytest マーカー `sim` で実行できるので CI に組み込みやすい
-- `MecanumKinematics` を介して C++ コアと同じ運動モデルを使えるので、
-  Python 側で別実装を持たない（数値乖離を防ぐ）
 
 ## なぜ「テスト fixture を最初に作る」のか
 

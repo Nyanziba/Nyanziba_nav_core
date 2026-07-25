@@ -7,9 +7,8 @@
 ```bash
 git clone https://github.com/Nyanziba/texnitis_nav_core.git
 cd texnitis_nav_core
-# Eigen が必要 (MPPI を含む wheel をビルドするため)
-sudo apt install -y libeigen3-dev cmake          # Ubuntu 24.04
-# brew install eigen cmake                        # macOS
+sudo apt install -y cmake                         # Ubuntu 24.04
+# brew install cmake                              # macOS
 
 python -m venv .venv && source .venv/bin/activate
 pip install '.[sim,test]'
@@ -20,7 +19,6 @@ pip install '.[sim,test]'
 ```python
 import texnitis_nav_core as nc
 print(nc.__version__)
-print("MPPI:", nc.mppi is not None)
 ```
 
 ## A\* + Lookahead を numpy で動かす

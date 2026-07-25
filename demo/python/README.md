@@ -13,17 +13,7 @@ python astar_lookahead.py --start 0.3 0.3 0 --goal 4.7 0.5 0
 
 `maps/corridor.yaml` を読み込み、A\* で計画して Lookahead で追従します。
 
-## 2. MPPI
-
-```bash
-python mppi.py
-python mppi.py --horizon 30 --num-samples 512
-```
-
-直線経路を MPPI で追従します。MPPI は Eigen-only なので `texnitis_nav_core`
-が `NAV_CORE_WITH_MPPI=ON` でビルドされている必要があります。
-
-## 3. シミュレータ（フル機能）
+## 2. シミュレータ（フル機能）
 
 `run_episode` を直接呼ぶデモで、disturbance とメトリクスも測定します。
 
@@ -66,8 +56,6 @@ occupancy: |
 
 ## トラブルシュート
 
-- **`MPPI bindings not built`**: `NAV_CORE_WITH_MPPI=ON` で再ビルドし
-  `pip install --force-reinstall '.[sim]'`。
 - **GIF が作れない**: pillow / imageio が要ります。`pip install pillow`。
 - **macOS で matplotlib が hang する**: `MPLBACKEND=Agg` を設定。
   `--show` を使わなければ自動で Agg にします。

@@ -11,7 +11,6 @@
 | OS | Ubuntu 24.04（推奨）/ macOS + pixi global |
 | ROS | ROS 2 Jazzy Jalisco |
 | C++ | C++20 (GCC 13 / Apple Clang 15+) |
-| Eigen | 3.4 以降（MPPI を使うとき） |
 
 ## アーキテクチャ俯瞰
 
@@ -90,7 +89,6 @@ source install/setup.bash
 ```bash
 # ws の外で 1 回だけ
 cmake -S src/texnitis_nav_core -B build/texnitis_nav_core \
-    -DNAV_CORE_WITH_MPPI=ON \
     -DCMAKE_INSTALL_PREFIX=$PWD/install/texnitis_nav_core
 cmake --build build/texnitis_nav_core -j --target install
 
@@ -135,7 +133,6 @@ move_base_flex:
     controllers:
       - {name: lookahead, type: texnitis::mbf_controllers::LookaheadController}
       - {name: pursuit,   type: texnitis::mbf_controllers::DiffDrivePurePursuitController}
-      - {name: mppi,      type: texnitis::mbf_controllers::MecanumMppiController}
 
     # ↓ 各プラグインのパラメータは、planners[i].name / controllers[i].name を
     # プレフィックスにして並べる。
@@ -163,14 +160,6 @@ move_base_flex:
       max_acceleration: 0.50
       lookahead_time: 0.80
 
-    mppi:
-      horizon: 25
-      num_samples: 256
-      lambda: 0.10
-      sigma: [0.30, 0.30, 0.40]
-      u_max: [1.50, 1.50, 1.50]
-      v_max: 0.50
-      omega_max: 1.50
 ```
 
 ### 旧 `texnitis_move_base_like.yaml` からの移行表

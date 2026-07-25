@@ -1,6 +1,6 @@
 // Smoke tests for the M1 header-only core. These verify that the public
 // types compile, link and behave at their boundary conditions. Heavier
-// algorithmic tests (A*, Pure Pursuit, MPPI) come in later milestones.
+// Algorithm-specific tests are kept in separate translation units.
 
 #include "texnitis_nav_core/grid_map_view.hpp"
 #include "texnitis_nav_core/logger.hpp"

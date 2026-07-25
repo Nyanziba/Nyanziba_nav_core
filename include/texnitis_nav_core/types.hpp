@@ -52,6 +52,17 @@ struct Path2D {
     std::vector<Pose2D> poses;
 };
 
+struct TrajectoryPoint2D {
+    Pose2D  pose{};
+    Twist2D velocity{};
+    Twist2D acceleration{};
+    double  time_from_start{0.0};
+};
+
+struct Trajectory2D {
+    std::vector<TrajectoryPoint2D> points;
+};
+
 /// @brief 角度を `[-π, π]` に正規化。
 ///
 /// `while` ループは入力の周回数が極端に多い場合に低速だが、ナビゲー
