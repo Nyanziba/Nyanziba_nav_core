@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(texnitis_nav_core
     VERSION 0.0.1
-    DESCRIPTION "ROS-independent C++ navigation core (A* / Pure Pursuit)"
+    DESCRIPTION "ROS-independent C++ navigation core (A* / kinematic planning / Pure Pursuit)"
     LANGUAGES CXX
 )
 
@@ -11,7 +11,7 @@ project(texnitis_nav_core
 #   M2 (this revision) adds PlannerBase / ControllerBase / GoalChecker plus
 #       the AStarPlanner and LookaheadController implementations, switching
 #       the library from INTERFACE to STATIC.
-#   Later milestones append HeightAwareAStar and DiffDrivePurePursuit.
+#   Later milestones append kinematic planning and DiffDrivePurePursuit.
 # -----------------------------------------------------------------------------
 
 set(CMAKE_CXX_STANDARD 20)
@@ -34,14 +34,13 @@ include(CMakePackageConfigHelpers)
 # -----------------------------------------------------------------------------
 
 add_library(texnitis_nav_core STATIC
-    src/planners/astar_planner.cpp
-    src/planners/height_aware_astar_planner.cpp
-    src/planners/kinematic_time_astar_planner.cpp
     src/map_processing/map_preprocessor.cpp
     src/motion_models/motion_model.cpp
     src/motion_models/holonomic_motion_model.cpp
     src/motion_models/differential_drive_motion_model.cpp
     src/terrain/terrain_traversal_evaluator.cpp
+    src/planners/astar_planner.cpp
+    src/planners/kinematic_time_astar_planner.cpp
     src/controllers/lookahead_controller.cpp
     src/controllers/diff_drive_pure_pursuit_controller.cpp
 )

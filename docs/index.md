@@ -1,6 +1,6 @@
 # texnitis_nav_core ドキュメント
 
-ROS から独立した C++ ナビゲーションコア。A\* / Pure Pursuit を
+ROS から独立した C++ ナビゲーションコア。A\* / 運動学・時間対応Planner / Pure Pursuit を
 C++ から、Python から、`move_base_flex` プラグインから同じ実装で呼べる
 ようにすることを目的とする。
 
@@ -10,6 +10,7 @@ C++ から、Python から、`move_base_flex` プラグインから同じ実装�
 |---|---|
 | 全体像をつかむ | [architecture.md](architecture.md) |
 | なぜこの設計なのかを知る | [design_rationale.md](design_rationale.md) |
+| 運動学・時間コスト対応Plannerの設計 | [kinematic_time_planner_design.md](kinematic_time_planner_design.md) |
 | ソースを読み解きたい | [reading_guide.md](reading_guide.md) |
 | アルゴリズムの理論を知りたい | [algorithms/](algorithms/) |
 | C++ から使いたい | [usage/quickstart_cpp.md](usage/quickstart_cpp.md) |
@@ -28,7 +29,7 @@ C++ から、Python から、`move_base_flex` プラグインから同じ実装�
 | **M1** | 共通型・GridMapView・LoggerFn・Result enum |
 | **M2** | A\* / Lookahead / GoalChecker をコアへ移植 |
 | **M3** | mbf アダプタ（AStar / Lookahead）+ bringup |
-| **M4** | HeightAwareAStar / DiffDrivePurePursuit + mbf アダプタ |
+| **M4** | DiffDrivePurePursuit + mbf アダプタ |
 | **M6** | tools (waypoint_sender / nav_state_publisher) と WebUI |
 | **M7** | pybind11 バインディング |
 | **M8** | Python 2D シミュレータと sim シナリオ pytest |
