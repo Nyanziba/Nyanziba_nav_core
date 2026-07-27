@@ -65,11 +65,13 @@ if(NAV_CORE_WITH_MPPI)
     if(NOT TARGET Eigen3::Eigen)
         find_package(Eigen3 REQUIRED NO_MODULE)
     endif()
+    find_package(casadi CONFIG REQUIRED)
     target_sources(texnitis_nav_core PRIVATE
         src/mppi/mecanum_kinematics.cpp
         src/mppi/mecanum_mppi_controller.cpp
+        src/mppi/casadi_mppi_controller.cpp
     )
-    target_link_libraries(texnitis_nav_core PUBLIC Eigen3::Eigen)
+    target_link_libraries(texnitis_nav_core PUBLIC Eigen3::Eigen casadi::casadi)
     target_compile_definitions(texnitis_nav_core PUBLIC TEXNITIS_NAV_CORE_WITH_MPPI=1)
 endif()
 

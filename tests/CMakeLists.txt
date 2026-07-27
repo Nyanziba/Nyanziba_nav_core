@@ -78,4 +78,14 @@ if(NAV_CORE_WITH_MPPI)
     )
 
     gtest_discover_tests(test_m5_mppi)
+
+    add_executable(test_r2_casadi_mppi
+        test_r2_casadi_mppi.cpp
+    )
+    target_link_libraries(test_r2_casadi_mppi
+        PRIVATE
+            texnitis_nav_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_r2_casadi_mppi)
 endif()
