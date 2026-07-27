@@ -52,18 +52,3 @@
 | `angle_speed_p` | 0.80 | — |
 | `control_dt` | 0.05 | s |
 | `goal_checker` | `GoalCheckerParams` |
-
-### `MppiParams`
-
-| フィールド | 既定 |
-|---|---|
-| `horizon` | 25 |
-| `num_samples` | 256 |
-| `lambda` | 0.10 |
-| `sigma` | (0.30, 0.30, 0.40) |
-| `u_max` | (1.50, 1.50, 1.50) |
-| `dt` | 0.05 |
-| `w_track` / `w_yaw` / `w_control` | 1.0 / 0.30 / 0.05 |
-| `v_max` / `omega_max` / `wheel_base` | 0.50 / 1.50 / 0.30 |
-| `seed` | 42 |
-| `goal_checker` | `GoalCheckerParams` |

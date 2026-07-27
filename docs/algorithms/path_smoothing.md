@@ -1,6 +1,6 @@
 # path_postprocessing（予定）
 
-A\* のジグザグ出力を Pure Pursuit / MPPI が滑らかに追従できるよう、
+A\* のジグザグ出力を経路追従コントローラが滑らかに追従できるよう、
 B-spline / line cleaner / velocity profiler を後処理で挟むモジュール。
 
 > 実装は M9 以降のフォローアップで本リポジトリに追加予定。

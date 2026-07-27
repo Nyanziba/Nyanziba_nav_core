@@ -42,16 +42,10 @@ try:
         shortest_angular_diff,
     )
 
-    try:
-        from ._core import mppi  # noqa: F401  - optional MPPI submodule
-    except ImportError:  # pragma: no cover - MPPI build disabled at compile time
-        mppi = None  # type: ignore
 except ImportError:  # pragma: no cover - native extension not yet built
     _core = None  # type: ignore
-    mppi = None  # type: ignore
 
 __all__ = [
     "__version__",
     "_core",
-    "mppi",
 ]

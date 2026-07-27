@@ -89,3 +89,10 @@ if(NAV_CORE_WITH_MPPI)
     )
     gtest_discover_tests(test_r2_casadi_mppi)
 endif()
+add_executable(test_kinematic_time_planner
+    test_kinematic_time_planner.cpp
+)
+target_link_libraries(test_kinematic_time_planner
+    PRIVATE texnitis_nav_core GTest::gtest_main
+)
+gtest_discover_tests(test_kinematic_time_planner)

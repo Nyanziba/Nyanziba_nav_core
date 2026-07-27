@@ -6,8 +6,8 @@
 graph TD
   subgraph "texnitis_nav_core (このリポ)"
     types[types.hpp / GridMapView]
-    iface[PlannerBase / ControllerBase / MppiControllerBase]
-    impl[A* / KinematicTimeAStar / Lookahead / DiffDrivePP / MPPI]
+    iface[PlannerBase / ControllerBase]
+    impl[A* / KinematicTimeAStar / Lookahead / DiffDrivePP]
     pp[path_postprocessing]
     py[pybind11 module _core]
     sim[Python sim package]
@@ -32,7 +32,6 @@ graph TD
 ## 依存方向
 
 - `texnitis_nav_core` は **rclcpp / nav_msgs / geometry_msgs / pluginlib に一切依存しない**
-- 外部ヘビー依存は Eigen3（必須）と CasADi（`NAV_CORE_WITH_MPPI=ON` のときのみ）
 - pybind11 は `NAV_CORE_BUILD_PYTHON=ON` のときのみ
 - 下流（`texnitis_mbf_plugins`）はこのコアを **PRIVATE link**。ROS 依存型はアダプタ層に閉じ込める
 

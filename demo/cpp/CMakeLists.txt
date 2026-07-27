@@ -23,6 +23,3 @@ endif()
 
 add_executable(astar_lookahead astar_lookahead/main.cpp)
 target_link_libraries(astar_lookahead PRIVATE texnitis_nav_core::texnitis_nav_core)
-
-add_executable(mppi mppi/main.cpp)
-target_link_libraries(mppi PRIVATE texnitis_nav_core::texnitis_nav_core)

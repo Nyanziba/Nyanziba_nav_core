@@ -7,11 +7,9 @@
 demo/
 ├── cpp/
 │   ├── astar_lookahead/   A* で計画 → Lookahead で追従、PPM 画像を出力
-│   ├── mppi/              MPPI で経路追従、PPM 画像を出力
 │   └── CMakeLists.txt
 └── python/
     ├── astar_lookahead.py 同上を matplotlib で可視化
-    ├── mppi.py            MPPI を matplotlib で可視化
     ├── simulator_demo.py  Disturbance 入りエピソードを GIF / PNG 保存
     ├── maps/corridor.yaml サンプルマップ（YAML）
     └── output/            描画結果の出力先（gitignore 済）
@@ -30,11 +28,7 @@ demo/
 |---|---|---|
 | **unicycle** | 差動駆動 | `x' = x + vx·cos(yaw)·dt`, `y' = y + vx·sin(yaw)·dt`, `yaw' = yaw + wz·dt` (vy は無視) |
 | **holonomic** | メカナム / オムニ | body 速度 `(vx, vy)` を yaw で回転して world 系で積分 |
-| **mecanum (core)** | メカナム + 動力学 | C++ コア `MecanumKinematics` に委譲。速度上限 / yaw 正規化 / wheel 速度算出まで含む |
-
-Python 側では `texnitis_nav_core.sim.kinematics` モジュールにこの 3 種類を提供しています。
-`step_mecanum_via_core` だけは pybind11 経由で **MPPI と同じ離散化式** を使うので、
-シミュレータ駆動結果と MPPI 内部 rollout が数値的に一致します。
+Python 側では `texnitis_nav_core.sim.kinematics` モジュールにこの 2 種類を提供しています。
 
 ### 2. シミュレーションループ
 
@@ -107,11 +101,9 @@ cd demo/cpp
 cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/texnitis_nav_core/install
 cmake --build build -j
 ./build/astar_lookahead     # → trajectory.ppm を生成
-./build/mppi                # → mppi_trajectory.ppm を生成
 ```
 
-詳細は [cpp/astar_lookahead/README.md](cpp/astar_lookahead/README.md) と
-[cpp/mppi/README.md](cpp/mppi/README.md)。
+詳細は [cpp/astar_lookahead/README.md](cpp/astar_lookahead/README.md)。
 
 ### Python デモ
 
@@ -121,7 +113,6 @@ pip install '..[sim]'   # demo/ から見たときのリポ root
 cd demo/python
 
 python astar_lookahead.py            # → output/astar_lookahead.png
-python mppi.py                       # → output/mppi.png
 python simulator_demo.py --gif       # → output/episode.gif
 python simulator_demo.py --show      # インタラクティブ
 ```

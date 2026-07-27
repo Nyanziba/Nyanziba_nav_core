@@ -1,6 +1,6 @@
 # texnitis_nav_core ドキュメント
 
-ROS から独立した C++ ナビゲーションコア。A\* / Pure Pursuit / MPPI を
+ROS から独立した C++ ナビゲーションコア。A\* / 運動学・時間対応Planner / Pure Pursuit を
 C++ から、Python から、`move_base_flex` プラグインから同じ実装で呼べる
 ようにすることを目的とする。
 
@@ -30,7 +30,6 @@ C++ から、Python から、`move_base_flex` プラグインから同じ実装�
 | **M2** | A\* / Lookahead / GoalChecker をコアへ移植 |
 | **M3** | mbf アダプタ（AStar / Lookahead）+ bringup |
 | **M4** | DiffDrivePurePursuit + mbf アダプタ |
-| **M5** | MecanumKinematics + Eigen-only MPPI コントローラ |
 | **M6** | tools (waypoint_sender / nav_state_publisher) と WebUI |
 | **M7** | pybind11 バインディング |
 | **M8** | Python 2D シミュレータと sim シナリオ pytest |

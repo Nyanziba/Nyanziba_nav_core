@@ -5,7 +5,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "texnitis_nav_core"
 version = "0.0.1"
-description = "ROS-independent navigation core (A* / Pure Pursuit / MPPI) with Python bindings and a 2D simulator"
+description = "ROS-independent navigation core (A* / Pure Pursuit) with Python bindings and a 2D simulator"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Nyanziba" }]

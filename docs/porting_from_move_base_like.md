@@ -12,7 +12,6 @@
 | 旧 | 新 |
 |---|---|
 | `texnitis_move_base_like` | `texnitis::nav_core` |
-| `mecanum_mppi_controller` | `texnitis::nav_core::mppi` |
 
 ## 型の対応
 

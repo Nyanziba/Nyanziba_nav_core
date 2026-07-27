@@ -43,7 +43,6 @@ _PLANNER_PLUGIN_NAMES: dict[str, str] = {
 _CONTROLLER_PLUGIN_NAMES: dict[str, str] = {
     "lookahead":     "texnitis_move_base_like::LookaheadController",
     "pure_pursuit":  "texnitis_move_base_like::DiffDrivePurePursuitController",
-    "mecanum_mppi":  "texnitis_move_base_like::MecanumMppiPlugin",
 }
 
 

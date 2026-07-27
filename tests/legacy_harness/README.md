@@ -91,8 +91,7 @@ tests/legacy_harness/
 
 ## 注意点
 
-- 旧 `mecanum_mppi_plugin` は CasADi に依存するので、ハーネス側でも CasADi 有無で skip できるようにする（`@pytest.mark.skipif(not casadi_available, ...)`）
-- 旧コード側の決定論性: A\* のタイブレークを再現するため、シナリオ YAML 側の `seed` をプラグインに伝える必要はない（A\* は乱数を使わない）。MPPI は seed を渡す
+- 旧コード側の決定論性: A\* のタイブレークを再現するため、シナリオ YAML 側の `seed` をプラグインに伝える必要はない（A\* は乱数を使わない）
 - 旧コードを変更してはいけない（fixture を新コアの正解として固定するため、旧コードに修正を入れるとそもそもの基準が動く）。バグがあっても fixture 採取後に新コアで直す形にする
 
 ---

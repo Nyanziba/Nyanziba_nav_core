@@ -55,9 +55,9 @@ struct Path2D {
 /// A time-parameterized path. Velocity and acceleration are expressed in the
 /// robot body frame; time_from_start is in seconds.
 struct TrajectoryPoint2D {
-    Pose2D  pose;
-    Twist2D velocity;
-    Twist2D acceleration;
+    Pose2D  pose{};
+    Twist2D velocity{};
+    Twist2D acceleration{};
     double  time_from_start{0.0};
 };
 

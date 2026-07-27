@@ -53,7 +53,7 @@ flowchart LR
     Planner --> Path[Path2D]
     Path --> Adapter[MBF SimplePlanner adapter]
     Adapter --> MbfPath[PoseStamped sequence]
-    MbfPath --> Controller[Lookahead / Pure Pursuit / MPPI]
+    MbfPath --> Controller[Lookahead / Pure Pursuit]
 ```
 
 アルゴリズムは `Nyanziba_nav_core` に置き、ROS パラメータ取得、型変換、
@@ -543,7 +543,7 @@ Nyanziba_mbf_plugins/
 
 初期リリースの完了条件を次とする。
 
-1. `NAV_CORE_WITH_MPPI=OFF/ON` の両方でビルド・既存テストが成功する
+1. 標準構成でビルド・既存テストが成功する
 2. 新Plannerの単体テストがROSなしで成功する
 3. MBFプラグインとして `motion_model` を切り替えられる
 4. 差動二輪出力に横移動不可能な隣接Poseが含まれない
@@ -593,7 +593,7 @@ Nyanziba_mbf_plugins/
 ### P5: 時間付き軌道
 
 - `Trajectory2D` と速度プロファイル
-- 軌道追従ControllerまたはMPPIへの参照軌道入力
+- 軌道追従Controllerへの参照軌道入力
 - 実機での制約同定と到達時間評価
 
 ### P6: 独立ステアリング

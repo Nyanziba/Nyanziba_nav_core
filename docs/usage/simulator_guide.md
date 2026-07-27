@@ -28,10 +28,6 @@ python simulator_demo.py --noise 0.05 --latency 2 --gif
 |---|---|---|
 | **unicycle** (`step_unicycle`) | 差動駆動 | `x' = x + vx·cos(yaw)·dt`, `y' = y + vx·sin(yaw)·dt`, `yaw' = yaw + wz·dt` (vy は無視) |
 | **holonomic** (`step_holonomic`) | メカナム / オムニ | body 速度 `(vx, vy)` を yaw で回転して world 系で積分 |
-| **mecanum (core)** (`step_mecanum_via_core`) | メカナム + 動力学 | C++ コア `MecanumKinematics` に委譲。速度上限 / yaw 正規化込み |
-
-3 番目だけは pybind11 経由で **MPPI 内部 rollout と同じ離散化式** を使います。
-これにより「シミュレータの整合と MPPI の予測」が数値的にズレません。
 
 ### シミュレーションループ
 

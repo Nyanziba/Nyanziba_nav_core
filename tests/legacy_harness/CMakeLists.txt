@@ -12,8 +12,7 @@ project(texnitis_nav_core_legacy_harness CXX)
 #     - macOS  (pixi global):  `source /Users/<you>/.pixi/envs/default/setup.zsh`
 #       (the `default` env in pixi-global.toml has ros-jazzy-desktop installed)
 #   - Then source the `install/setup.bash` of a colcon workspace that has
-#     built `texnitis_move_base_like` (and optionally
-#     `mecanum_mppi_controller`) first, so pluginlib can resolve the
+#     built `texnitis_move_base_like` first, so pluginlib can resolve the
 #     legacy plugin classes.
 #
 # Usage from the texnitis_nav_core repo root:
@@ -65,10 +64,6 @@ find_package(tf2_ros REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(texnitis_move_base_like REQUIRED)
 
-# Optional: MPPI engine. If absent we silently drop S-10 from the run set.
-find_package(casadi QUIET)
-find_package(mecanum_mppi_controller QUIET)
-
 # -----------------------------------------------------------------------------
 # Library
 # -----------------------------------------------------------------------------
@@ -98,12 +93,6 @@ ament_target_dependencies(legacy_harness
 )
 
 target_link_libraries(legacy_harness PRIVATE nlohmann_json::nlohmann_json)
-
-if(casadi_FOUND AND mecanum_mppi_controller_FOUND)
-    target_compile_definitions(legacy_harness PRIVATE LEGACY_HARNESS_HAS_MPPI=1)
-    ament_target_dependencies(legacy_harness mecanum_mppi_controller)
-    target_link_libraries(legacy_harness casadi)
-endif()
 
 # Python loads the library via ctypes from a known path. Stamp it next to the
 # build tree so legacy_runner.py can locate it without an install step.
