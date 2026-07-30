@@ -25,6 +25,7 @@ endif()
 option(NAV_CORE_BUILD_TESTS "Build GoogleTest unit tests" ON)
 option(NAV_CORE_BUILD_EXAMPLES "Build C++ example executables" OFF)
 option(NAV_CORE_BUILD_PYTHON "Build pybind11 Python bindings" OFF)
+option(NAV_CORE_WITH_MPPI "Build the optional CasADi-based MPPI controller" OFF)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -130,6 +131,9 @@ check_required_components(texnitis_nav_core)
 ]])
 endif()
 
+# An installed consumer must only search for dependencies that were linked into
+# this particular build.  CasADi is optional and is used exclusively by MPPI.
+set(TEXNITIS_NAV_CORE_WITH_MPPI ${NAV_CORE_WITH_MPPI})
 configure_package_config_file(
     ${_config_in}
     ${CMAKE_CURRENT_BINARY_DIR}/texnitis_nav_coreConfig.cmake

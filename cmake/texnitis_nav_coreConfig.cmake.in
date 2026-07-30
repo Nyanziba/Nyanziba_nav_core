@@ -2,14 +2,15 @@
 
 include(CMakeFindDependencyMacro)
 
-# Eigen3 is a PUBLIC dependency when the library was built with MPPI on.
-# Locate it before pulling in the targets file so downstream consumers
-# don't have to know the option name.
-if(NOT TARGET Eigen3::Eigen)
-    find_dependency(Eigen3 NO_MODULE)
-endif()
-if(NOT TARGET casadi::casadi)
-    find_dependency(casadi CONFIG)
+# Eigen3 and CasADi are PUBLIC dependencies only when this installed library
+# was built with MPPI.  Normal A*/Pure-Pursuit consumers must not need CasADi.
+if(@TEXNITIS_NAV_CORE_WITH_MPPI@)
+    if(NOT TARGET Eigen3::Eigen)
+        find_dependency(Eigen3 NO_MODULE)
+    endif()
+    if(NOT TARGET casadi::casadi)
+        find_dependency(casadi CONFIG)
+    endif()
 endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/texnitis_nav_coreTargets.cmake")
