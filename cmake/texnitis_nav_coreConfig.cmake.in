@@ -4,6 +4,8 @@ include(CMakeFindDependencyMacro)
 
 # Eigen3 and CasADi are PUBLIC dependencies only when this installed library
 # was built with MPPI.  Normal A*/Pure-Pursuit consumers must not need CasADi.
+set(TEXNITIS_NAV_CORE_WITH_MPPI @TEXNITIS_NAV_CORE_WITH_MPPI@)
+
 if(@TEXNITIS_NAV_CORE_WITH_MPPI@)
     if(NOT TARGET Eigen3::Eigen)
         find_dependency(Eigen3 NO_MODULE)

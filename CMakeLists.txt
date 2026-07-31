@@ -22,10 +22,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-option(NAV_CORE_BUILD_TESTS "Build GoogleTest unit tests" ON)
+option(NAV_CORE_BUILD_TESTS "Build GoogleTest unit tests" OFF)
 option(NAV_CORE_BUILD_EXAMPLES "Build C++ example executables" OFF)
 option(NAV_CORE_BUILD_PYTHON "Build pybind11 Python bindings" OFF)
-option(NAV_CORE_WITH_MPPI "Build the optional CasADi-based MPPI controller" OFF)
+option(NAV_CORE_WITH_MPPI "Build the optional CasADi-based MPPI controller" ON)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -62,6 +62,7 @@ if(NAV_CORE_WITH_MPPI)
     if(NOT TARGET Eigen3::Eigen)
         find_package(Eigen3 REQUIRED NO_MODULE)
     endif()
+
     find_package(casadi CONFIG REQUIRED)
     target_sources(texnitis_nav_core PRIVATE
         src/mppi/mecanum_kinematics.cpp
@@ -133,7 +134,11 @@ endif()
 
 # An installed consumer must only search for dependencies that were linked into
 # this particular build.  CasADi is optional and is used exclusively by MPPI.
-set(TEXNITIS_NAV_CORE_WITH_MPPI ${NAV_CORE_WITH_MPPI})
+if(NAV_CORE_WITH_MPPI)
+    set(TEXNITIS_NAV_CORE_WITH_MPPI ON)
+else()
+    set(TEXNITIS_NAV_CORE_WITH_MPPI OFF)
+endif()
 configure_package_config_file(
     ${_config_in}
     ${CMAKE_CURRENT_BINARY_DIR}/texnitis_nav_coreConfig.cmake
