@@ -22,10 +22,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-option(NAV_CORE_BUILD_TESTS "Build GoogleTest unit tests" OFF)
+option(NAV_CORE_BUILD_TESTS "Build GoogleTest unit tests" ON)
 option(NAV_CORE_BUILD_EXAMPLES "Build C++ example executables" OFF)
 option(NAV_CORE_BUILD_PYTHON "Build pybind11 Python bindings" OFF)
-option(NAV_CORE_WITH_MPPI "Build the optional CasADi-based MPPI controller" ON)
+option(NAV_CORE_WITH_MPPI "Build the optional CasADi-based MPPI controller" OFF)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
