@@ -18,6 +18,10 @@ FetchContent_MakeAvailable(googletest)
 
 include(GoogleTest)
 
+# Defer test discovery until ctest runs. This avoids concurrent POST_BUILD
+# discovery processes parsing the same transient JSON file on macOS CMake.
+set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE PRE_TEST)
+
 add_executable(test_core_smoke
     test_core_smoke.cpp
 )
