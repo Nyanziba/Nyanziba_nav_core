@@ -45,6 +45,21 @@ class CasadiMppiController {
    public:
     explicit CasadiMppiController(const CasadiMppiParams &params = {});
 
+    /// 実行中に差し替えても内部バッファ構造を壊さないパラメータだけを反映する。
+    ///
+    /// 反映するのは lambda / sigma / u_max / v_max / omega_max /
+    /// target_velocity / goal_*_tolerance / occupied_threshold /
+    /// unknown_is_obstacle。これらは computeCommand() から毎周期 params_ を
+    /// 参照して使われるだけなので、値を差し替えるだけで次周期から効く。
+    ///
+    /// 一方で horizon は control_sequence_ の長さ、dt と wheel_base は
+    /// initializeCasadi() が構築した CasADi シンボリック関数、seed は rng_ の
+    /// 初期化に焼き込まれており、ここでは意図的に無視する。これらを変えるには
+    /// インスタンスの再構築が必要で、ウォームスタート済みの制御列が失われる。
+    ///
+    /// @note 呼び出し側は computeCommand() と排他すること。
+    void setTuningParams(const CasadiMppiParams &params);
+
     void setPlan(const Path2D &path);
     void setObstacleMap(const GridMapView &map);
     void reset();

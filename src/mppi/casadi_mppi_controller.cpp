@@ -14,6 +14,24 @@ CasadiMppiController::CasadiMppiController(const CasadiMppiParams &params)
     initializeCasadi();
 }
 
+void CasadiMppiController::setTuningParams(const CasadiMppiParams &params) {
+    // 構造に影響しないフィールドだけを個別にコピーする。params_ 全体を
+    // 代入してしまうと horizon / dt / wheel_base / seed が control_sequence_ や
+    // CasADi 関数と食い違い、未定義動作になる。
+    params_.lambda = params.lambda;
+    params_.sigma = params.sigma;
+    params_.u_max = params.u_max;
+    params_.v_max = params.v_max;
+    params_.omega_max = params.omega_max;
+    // target_velocity は buildTargetTrajectory() 経由でのみ使われるため、
+    // 反映されるのは次に setPlan() が呼ばれた時点 (次のゴール) からとなる。
+    params_.target_velocity = params.target_velocity;
+    params_.goal_xy_tolerance = params.goal_xy_tolerance;
+    params_.goal_yaw_tolerance = params.goal_yaw_tolerance;
+    params_.occupied_threshold = params.occupied_threshold;
+    params_.unknown_is_obstacle = params.unknown_is_obstacle;
+}
+
 void CasadiMppiController::initializeCasadi() {
     using casadi::SX;
     const SX state = SX::sym("state", 6);
