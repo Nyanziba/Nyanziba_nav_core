@@ -44,6 +44,7 @@ add_library(texnitis_nav_core STATIC
     src/planners/kinematic_time_astar_planner.cpp
     src/controllers/lookahead_controller.cpp
     src/controllers/diff_drive_pure_pursuit_controller.cpp
+    src/controllers/dwpp_controller.cpp
 )
 add_library(texnitis_nav_core::texnitis_nav_core ALIAS texnitis_nav_core)
 

@@ -1,6 +1,6 @@
 # texnitis_nav_core ドキュメント
 
-ROS から独立した C++ ナビゲーションコア。A\* / 運動学・時間対応Planner / Pure Pursuit を
+ROS から独立した C++ ナビゲーションコア。A\* / 運動学・時間対応Planner / Pure Pursuit / DWPP を
 C++ から、Python から、`move_base_flex` プラグインから同じ実装で呼べる
 ようにすることを目的とする。
 
