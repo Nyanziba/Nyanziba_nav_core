@@ -70,6 +70,10 @@ target_link_libraries(test_m4_purepursuit
 
 gtest_discover_tests(test_m4_purepursuit)
 
+add_executable(test_dwpp test_dwpp.cpp)
+target_link_libraries(test_dwpp PRIVATE texnitis_nav_core GTest::gtest_main)
+gtest_discover_tests(test_dwpp)
+
 if(NAV_CORE_WITH_MPPI)
     add_executable(test_m5_mppi
         test_m5_mppi.cpp
